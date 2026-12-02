@@ -21,13 +21,22 @@ from offlinerlkit.policy import MOReLPolicy
 
 
 """
-suggested hypers (see MOReL paper Table 3 & Appendix C.5/C.7 for P-MDP guidelines)
+suggested hypers (empirically verified on D4RL MuJoCo-v2; see also MOReL paper Table 3 & Appendix C)
 
-halt-penalty (r_halt = r_min(D) - halt_penalty):
-  hopper: 50.0, walker2d: 30.0, ant: 100.0, halfcheetah: 200.0 (or 50.0~100.0 for Dyna-SAC)
-threshold-mode="std": threshold = mean(disc) + threshold_coef * std(disc) (tune threshold-coef in [1.0, 5.0])
-threshold-mode="max": threshold = threshold_coef * max(disc) (tune threshold-coef in [0.2, 0.5, 1.0])
-rollout-length: 5 (or 1 on narrow walker2d datasets)
+halfcheetah-medium-v2: rollout-length=5, threshold-mode=std, threshold-coef=3.0, halt-penalty=10.0, real-ratio=0.5 (or threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0)
+hopper-medium-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.998, halt-penalty=50.0, real-ratio=0.5
+walker2d-medium-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.99, halt-penalty=30.0, real-ratio=0.5
+halfcheetah-medium-replay-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
+hopper-medium-replay-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.25, halt-penalty=50.0, real-ratio=0.5
+walker2d-medium-replay-v2: rollout-length=1, threshold-mode=std, threshold-coef=4.0, halt-penalty=10.0, real-ratio=0.05 (or threshold-mode=max, threshold-coef=0.25, halt-penalty=30.0, real-ratio=0.5)
+halfcheetah-medium-expert-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
+hopper-medium-expert-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.998, halt-penalty=50.0, real-ratio=0.5
+walker2d-medium-expert-v2: rollout-length=5, threshold-mode=std, threshold-coef=4.0, halt-penalty=10.0, real-ratio=0.05 (or threshold-mode=max, threshold-coef=0.3, halt-penalty=30.0, real-ratio=0.5)
+
+USAD threshold calibration modes (calibrated on offline dataset D; target empirical rollout halt_ratio ~ 0.002-0.01):
+  quantile (default, outlier-resistant): threshold = quantile(disc, threshold_coef), tune in [0.99, 0.998]
+  max (MOReL paper scaling): threshold = threshold_coef * max(disc), tune in [0.25, 0.4]
+  std: threshold = mean(disc) + threshold_coef * std(disc), tune in [3.0, 4.0]
 """
 
 
@@ -74,11 +83,11 @@ def get_args():
     parser.add_argument("--rollout-batch-size", type=int, default=50000)
     parser.add_argument("--rollout-length", type=int, default=5)
     parser.add_argument("--halt-penalty", type=float, default=50.0)
-    parser.add_argument("--threshold-coef", type=optional_float, default=1.5)
-    parser.add_argument("--threshold-mode", type=str, default="std", choices=["std", "max", "quantile", "fixed"])
+    parser.add_argument("--threshold-coef", type=optional_float, default=0.995)
+    parser.add_argument("--threshold-mode", type=str, default="quantile", choices=["quantile", "max", "std", "fixed"])
     parser.add_argument("--halt-reward", type=float, default=None)
     parser.add_argument("--model-retain-epochs", type=int, default=5)
-    parser.add_argument("--real-ratio", type=float, default=0.05)
+    parser.add_argument("--real-ratio", type=float, default=0.5)
     parser.add_argument("--load-dynamics-path", type=str, default=None)
 
     parser.add_argument("--bc-pretrain", type=str2bool, default=True)
@@ -226,7 +235,7 @@ def train(args=None):
         args.algo_name,
         args.seed,
         vars(args),
-        record_params=["threshold_coef", "halt_penalty", "rollout_length"]
+        record_params=["threshold_mode", "threshold_coef", "halt_penalty", "rollout_length"]
     )
     # key: output file name, value: output handler type
     output_config = {
