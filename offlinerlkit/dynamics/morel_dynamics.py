@@ -22,8 +22,8 @@ class MOReLDynamics(EnsembleDynamics):
         scaler: StandardScaler,
         terminal_fn: Callable[[np.ndarray, np.ndarray, np.ndarray], np.ndarray],
         halt_penalty: float = 50.0,
-        threshold_coef: Optional[float] = 1.5,
-        threshold_mode: str = "std",
+        threshold_coef: Optional[float] = 0.995,
+        threshold_mode: str = "quantile",
         halt_reward: Optional[float] = None
     ) -> None:
         super().__init__(
