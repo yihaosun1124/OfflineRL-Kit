@@ -21,17 +21,17 @@ from offlinerlkit.policy import MOReLPolicy
 
 
 """
-suggested hypers (empirically verified on D4RL MuJoCo-v2; see also MOReL paper Table 3 & Appendix C)
+suggested hypers (verified with 4 seeds x 3000 epochs on D4RL MuJoCo-v2; see README benchmark table)
 
-halfcheetah-medium-v2: rollout-length=5, threshold-mode=std, threshold-coef=3.0, halt-penalty=10.0, real-ratio=0.5 (or threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0)
-hopper-medium-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.998, halt-penalty=50.0, real-ratio=0.5
+halfcheetah-medium-v2: rollout-length=5, threshold-mode=std, threshold-coef=3.0, halt-penalty=10.0, real-ratio=0.5
+hopper-medium-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.998, halt-penalty=50.0, real-ratio=0.5, auto-alpha=False, alpha=0.2
 walker2d-medium-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.99, halt-penalty=30.0, real-ratio=0.5
 halfcheetah-medium-replay-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
 hopper-medium-replay-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.25, halt-penalty=50.0, real-ratio=0.5
-walker2d-medium-replay-v2: rollout-length=1, threshold-mode=std, threshold-coef=4.0, halt-penalty=10.0, real-ratio=0.05 (or threshold-mode=max, threshold-coef=0.25, halt-penalty=30.0, real-ratio=0.5)
+walker2d-medium-replay-v2: rollout-length=1, threshold-mode=std, threshold-coef=4.0, halt-penalty=10.0, real-ratio=0.05
 halfcheetah-medium-expert-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
-hopper-medium-expert-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.998, halt-penalty=50.0, real-ratio=0.5
-walker2d-medium-expert-v2: rollout-length=5, threshold-mode=std, threshold-coef=4.0, halt-penalty=10.0, real-ratio=0.05 (or threshold-mode=max, threshold-coef=0.3, halt-penalty=30.0, real-ratio=0.5)
+hopper-medium-expert-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.995, halt-penalty=50.0, real-ratio=0.5, auto-alpha=False, alpha=0.2
+walker2d-medium-expert-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=30.0, real-ratio=0.5
 
 USAD threshold calibration modes (calibrated on offline dataset D; target empirical rollout halt_ratio ~ 0.002-0.01):
   quantile (default, outlier-resistant): threshold = quantile(disc, threshold_coef), tune in [0.99, 0.998]
