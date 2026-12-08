@@ -109,7 +109,7 @@ class SequenceDataset(torch.utils.data.Dataset):
             if use_timeouts:
                 final_timestep = dataset['timeouts'][i]
             else:
-                final_timestep = (episode_step == 1000-1)
+                final_timestep = (episode_step == self.max_ep_len - 1)
             for k in ['observations', 'next_observations', 'actions', 'rewards', 'terminals']:
                 data_[k].append(dataset[k][i])
             if done_bool or final_timestep:
@@ -119,7 +119,8 @@ class SequenceDataset(torch.utils.data.Dataset):
                     episode_data[k] = np.array(data_[k])
                 self.trajs.append(episode_data)
                 data_ = collections.defaultdict(list)
-            episode_step += 1
+            else:
+                episode_step += 1
         
         indices = []
         for traj_ind, traj in enumerate(self.trajs):
