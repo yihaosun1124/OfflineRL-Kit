@@ -146,4 +146,4 @@ def get_termination_fn(task):
     elif 'door' in task:
         return terminaltion_fn_door
     else:
-        raise np.zeros
+        raise ValueError(f"Unsupported task for termination_fn: {task}")
