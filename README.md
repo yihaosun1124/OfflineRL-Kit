@@ -37,17 +37,49 @@ OfflineRL-Kit is an offline reinforcement learning library based on pure PyTorch
 
 |                              | CQL       | TD3+BC    | EDAC      | IQL       | MOPO      | MOReL     | RAMBO     | COMBO     | MOBILE     |
 | ---------------------------- | --------- | --------- | --------- | --------- | --------- | --------- | --------- | --------- | ---------- |
-| halfcheetah-medium-v2        | 49.4±0.2  | 48.2±0.5  | 66.4±1.1  | 47.4±0.5  | 72.4±4.2  | 68.2±0.7  | 78.7±1.1  | 71.9±8.5  | 75.8±0.8   |
-| hopper-medium-v2             | 59.1±4.1  | 60.8±3.4  | 101.8±0.2 | 65.7±8.1  | 62.8±38.1 | 89.0±13.9 | 82.1±38.0 | 84.7±9.3  | 103.6±1.0  |
-| walker2d-medium-v2           | 83.6±0.5  | 84.4±2.1  | 93.3±0.8  | 81.1±2.6  | 84.1±3.2  | 81.7±0.8  | 86.1±1.0  | 83.9±2.0  | 88.3±2.5   |
-| halfcheetah-medium-replay-v2 | 47.0±0.3  | 45.0±0.5  | 62.3±1.4  | 44.2±0.6  | 72.1±3.8  | 64.2±1.3  | 68.5±3.6  | 66.5±6.5  | 71.9±3.2   |
-| hopper-medium-replay-v2      | 98.6±1.5  | 67.3±13.2 | 101.5±0.1 | 94.8±6.7  | 92.7±20.7 | 100.5±4.1 | 93.4±11.4 | 90.1±25.2 | 105.1±1.3  |
-| walker2d-medium-replay-v2    | 71.3±17.9 | 83.4±7.0  | 86.2±1.2  | 77.3±11.0 | 85.9±5.3  | 87.7±3.4  | 73.7±6.5  | 89.4±6.4  | 90.5±1.7   |
-| halfcheetah-medium-expert-v2 | 93.0±2.2  | 90.7±2.7  | 101.8±8.4 | 88.0±2.8  | 83.6±12.5 | 89.7±4.5  | 98.8±4.3  | 98.2±0.2  | 100.9±1.5  |
-| hopper-medium-expert-v2      | 111.4±0.5 | 91.4±11.3 | 110.5±0.3 | 106.2±5.6 | 74.6±44.2 | 102.6±6.9 | 85.0±30.7 | 108.8±2.6 | 112.5±0.2  |
-| walker2d-medium-expert-v2    | 109.8±0.5 | 110.2±0.3 | 113.6±0.3 | 108.3±2.6 | 108.2±4.3 | 113.0±0.5 | 78.4±45.4 | 110.0±0.2 | 114.5±2.2  |
+| halfcheetah-medium-v2        | 49.4±0.2  | 48.2±0.5  | 66.4±1.1  | 47.4±0.5  | 72.4±4.2  | 71.4±1.0  | 78.7±1.1  | 71.9±8.5  | 75.8±0.8   |
+| hopper-medium-v2             | 59.1±4.1  | 60.8±3.4  | 101.8±0.2 | 65.7±8.1  | 62.8±38.1 | 102.9±0.6 | 82.1±38.0 | 84.7±9.3  | 103.6±1.0  |
+| walker2d-medium-v2           | 83.6±0.5  | 84.4±2.1  | 93.3±0.8  | 81.1±2.6  | 84.1±3.2  | 82.8±0.6  | 86.1±1.0  | 83.9±2.0  | 88.3±2.5   |
+| halfcheetah-medium-replay-v2 | 47.0±0.3  | 45.0±0.5  | 62.3±1.4  | 44.2±0.6  | 72.1±3.8  | 65.7±0.9  | 68.5±3.6  | 66.5±6.5  | 71.9±3.2   |
+| hopper-medium-replay-v2      | 98.6±1.5  | 67.3±13.2 | 101.5±0.1 | 94.8±6.7  | 92.7±20.7 | 102.0±3.4 | 93.4±11.4 | 90.1±25.2 | 105.1±1.3  |
+| walker2d-medium-replay-v2    | 71.3±17.9 | 83.4±7.0  | 86.2±1.2  | 77.3±11.0 | 85.9±5.3  | 87.4±21.0 | 73.7±6.5  | 89.4±6.4  | 90.5±1.7   |
+| halfcheetah-medium-expert-v2 | 93.0±2.2  | 90.7±2.7  | 101.8±8.4 | 88.0±2.8  | 83.6±12.5 | 102.8±4.5 | 98.8±4.3  | 98.2±0.2  | 100.9±1.5  |
+| hopper-medium-expert-v2      | 111.4±0.5 | 91.4±11.3 | 110.5±0.3 | 106.2±5.6 | 74.6±44.2 | 107.7±0.5 | 85.0±30.7 | 108.8±2.6 | 112.5±0.2  |
+| walker2d-medium-expert-v2    | 109.8±0.5 | 110.2±0.3 | 113.6±0.3 | 108.3±2.6 | 108.2±4.3 | 109.9±0.5 | 78.4±45.4 | 110.0±0.2 | 114.5±2.2  |
 
 Detailed logs can be viewed in <https://drive.google.com/drive/folders/11QHHDlLmUEc097tPgYvb4gZ2IaqSpkHp?usp=share_link>.
+
+<details>
+<summary><b>MOReL Long-Horizon Rollout Analysis (H=500 vs. H=50 vs. H=5/1, 4 seeds × 3M steps)</b></summary>
+
+<br>
+
+Unlike soft-penalty MBRL methods (e.g., MOPO) that rely on short branched rollouts (`H=1–5`), MOReL terminates rollouts upon crossing the USAD threshold (`HALT` absorbing state). Relaxing the horizon cap to a unified `rollout-length=500` (`rollout-batch-size=1000`, keeping the per-rollout transition budget aligned with `H=5, batch=50000`) allows policies to encounter and learn to avoid long-horizon model-error boundaries, lifting the 9-task average from **88.5** (`H=5/1`) to **92.5** (`H=500`).
+
+| Task | `H=5/1` (`bs=50000`) | `H=50` (`bs=5000`) | `H=500` (`bs=1000`) | `H=500` Eff. Rollout Len (`1k → 3M`) | `H=500` Step HALT Rate (`1k → 3M`) |
+| ---------------------------- | :---: | :---: | :---: | :---: | :---: |
+| `halfcheetah-medium-v2`        | 68.2±0.7  | 73.6±0.5  | **71.4±1.0**  | `8.9 → 423.2`  | `11.62% → 0.05%` |
+| `hopper-medium-v2`             | 89.0±13.9 | 103.2±0.4 | **102.9±0.6** | `53.0 → 348.2` | `1.58% → 0.06%`  |
+| `walker2d-medium-v2`           | 81.7±0.8  | 82.5±0.5  | **82.8±0.6**  | `13.1 → 241.6` | `8.50% → 0.33%`  |
+| `halfcheetah-medium-replay-v2` | 64.2±1.3  | —         | **65.7±0.9**  | `57.1 → 428.9` | `1.83% → 0.05%`  |
+| `hopper-medium-replay-v2`      | 100.5±4.1 | —         | **102.0±3.4** | `55.5 → 344.2` | `0.85% → 0.07%`  |
+| `walker2d-medium-replay-v2`    | 87.7±3.4  | —         | **87.4±21.0** | `14.3 → 331.5` | `6.86% → 0.13%`  |
+| `halfcheetah-medium-expert-v2` | 89.7±4.5  | 99.7±1.1  | **102.8±4.5** | `28.6 → 474.9` | `3.61% → 0.02%`  |
+| `hopper-medium-expert-v2`      | 102.6±6.9 | 109.3±0.5 | **107.7±0.5** | `40.4 → 377.2` | `1.92% → 0.06%`  |
+| `walker2d-medium-expert-v2`    | 113.0±0.5 | 109.3±0.2 | **109.9±0.5** | `17.0 → 391.2` | `6.26% → 0.09%`  |
+| **9-Task Average**             | **88.5**  | —         | **92.5**      | —              | —                |
+
+- **Effective rollout length grows 5×–47× during training**: Early policies frequently hit USAD `HALT` within `9–57` steps; as training progresses (`0 → 3M` steps), the policy learns to stay inside the dynamics manifold and effective rollout length before truncation rises to `242–475` steps in lockstep with real-environment return.
+- **Dramatically faster and lower-variance Hopper convergence**: On `hopper-medium-v2` and `hopper-medium-expert-v2`, long rollouts (`H=50/500`) reach `103` / `108–109` within ~500k steps with `std ≤ 0.6`, compared to `89.0±13.9` / `102.6±6.9` at `H=5`.
+- **`H=50` is a strong low-variance alternative**: Across all 6 evaluated tasks, `H=50` achieves `std ≤ 1.1` while capturing nearly all of the long-horizon gain.
+
+#### Effective Rollout Length Before Truncation vs. Training Steps (`H=500`, 4 seeds)
+![MOReL Effective Rollout Length vs Training Steps](assets/morel_eff_rollout_length.png)
+
+#### Horizon Ablation Learning Curves (`H=5/1` vs. `H=50` vs. `H=500`, 4 seeds)
+![MOReL Horizon Ablation](assets/morel_horizon_ablation.png)
+
+</details>
 
 ## Installation
 First, install MuJuCo engine, which can be download from [here](https://mujoco.org/download), and install `mujoco-py` (its version depends on the version of MuJoCo engine you have installed).
