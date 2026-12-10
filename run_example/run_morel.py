@@ -22,18 +22,21 @@ from offlinerlkit.policy import MOReLPolicy
 
 """
 suggested hypers (verified with 4 seeds x 3000 epochs on D4RL MuJoCo-v2; see README benchmark table)
+All 9 tasks share unified long-horizon rollout settings: rollout-length=500, rollout-batch-size=1000
+(scale rollout-batch-size inversely with rollout-length to keep fake_buffer size ~250k-500k * model_retain_epochs;
+e.g. rollout-length=50 with rollout-batch-size=5000 is also a strong low-variance option).
 
-halfcheetah-medium-v2: rollout-length=5, threshold-mode=std, threshold-coef=3.0, halt-penalty=10.0, real-ratio=0.5
-hopper-medium-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.998, halt-penalty=50.0, real-ratio=0.5, auto-alpha=False, alpha=0.2
-walker2d-medium-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.99, halt-penalty=30.0, real-ratio=0.5
-halfcheetah-medium-replay-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
-hopper-medium-replay-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.25, halt-penalty=50.0, real-ratio=0.5
-walker2d-medium-replay-v2: rollout-length=1, threshold-mode=std, threshold-coef=4.0, halt-penalty=10.0, real-ratio=0.05
-halfcheetah-medium-expert-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
-hopper-medium-expert-v2: rollout-length=5, threshold-mode=quantile, threshold-coef=0.995, halt-penalty=50.0, real-ratio=0.5, auto-alpha=False, alpha=0.2
-walker2d-medium-expert-v2: rollout-length=5, threshold-mode=max, threshold-coef=0.3, halt-penalty=30.0, real-ratio=0.5
+halfcheetah-medium-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=std, threshold-coef=3.0, halt-penalty=10.0, real-ratio=0.5
+hopper-medium-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=quantile, threshold-coef=0.998, halt-penalty=50.0, real-ratio=0.5, auto-alpha=False, alpha=0.2
+walker2d-medium-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=quantile, threshold-coef=0.99, halt-penalty=30.0, real-ratio=0.5
+halfcheetah-medium-replay-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
+hopper-medium-replay-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=max, threshold-coef=0.25, halt-penalty=50.0, real-ratio=0.5
+walker2d-medium-replay-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=std, threshold-coef=4.0, halt-penalty=10.0, real-ratio=0.05
+halfcheetah-medium-expert-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=max, threshold-coef=0.3, halt-penalty=50.0, real-ratio=0.5
+hopper-medium-expert-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=quantile, threshold-coef=0.995, halt-penalty=50.0, real-ratio=0.5, auto-alpha=False, alpha=0.2
+walker2d-medium-expert-v2: rollout-length=500, rollout-batch-size=1000, threshold-mode=max, threshold-coef=0.3, halt-penalty=30.0, real-ratio=0.5
 
-USAD threshold calibration modes (calibrated on offline dataset D; target empirical rollout halt_ratio ~ 0.002-0.01):
+USAD threshold calibration modes (calibrated on offline dataset D):
   quantile (default, outlier-resistant): threshold = quantile(disc, threshold_coef), tune in [0.99, 0.998]
   max (MOReL paper scaling): threshold = threshold_coef * max(disc), tune in [0.25, 0.4]
   std: threshold = mean(disc) + threshold_coef * std(disc), tune in [3.0, 4.0]
@@ -80,8 +83,8 @@ def get_args():
     parser.add_argument("--n-ensemble", type=int, default=7)
     parser.add_argument("--n-elites", type=int, default=5)
     parser.add_argument("--rollout-freq", type=int, default=1000)
-    parser.add_argument("--rollout-batch-size", type=int, default=50000)
-    parser.add_argument("--rollout-length", type=int, default=5)
+    parser.add_argument("--rollout-batch-size", type=int, default=1000)
+    parser.add_argument("--rollout-length", type=int, default=500)
     parser.add_argument("--halt-penalty", type=float, default=50.0)
     parser.add_argument("--threshold-coef", type=optional_float, default=0.995)
     parser.add_argument("--threshold-mode", type=str, default="quantile", choices=["quantile", "max", "std", "fixed"])
